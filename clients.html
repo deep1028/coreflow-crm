@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clients - CoreFlow CRM</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="clients.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <section class="sidebar-dashboard">
+        <aside>
+            <div class="logo">
+                CoreFlow CRM
+            </div>
+
+            <div class="tabs">
+                <nav>
+                    <ul>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                        <li><a href="clients.html">Clients</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                        <li><a href="meetings.html">Meetings</a></li>
+                        <li><a href="tasks.html">Tasks</a></li>
+                        <li><a href="staff.html">Staff</a></li>
+                        <li><a href="settings.html">Settings</a></li>
+                    </ul>
+                </nav>
+            </div>
+
+            <p>Version 0.1</p>
+        </aside>
+
+        <main class="clients-main">
+            <header class="clients-header">
+                <div class="clients-heading">
+                    <h1>Clients</h1>
+                    <p>Manage your client relationships</p>
+                </div>
+
+                <button id="add-client-btn" class="add-client-btn">
+                    <i class="fa-solid fa-plus"></i>
+                    Add Client
+                </button>
+            </header>
+
+            <section class="client-stats">
+                <div class="client-stat-card">
+                    <h3>Total Clients</h3>
+                    <p id="total-clients">0</p>
+                </div>
+
+                <div class="client-stat-card">
+                    <h3>Active Clients</h3>
+                    <p id="active-clients">0</p>
+                </div>
+
+                <div class="client-stat-card">
+                    <h3>Inactive Clients</h3>
+                    <p id="inactive-clients">0</p>
+                </div>
+            </section>
+
+            <section class="clients-controls">
+                <div class="clients-search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="client-search" placeholder="Search clients...">
+                </div>
+            </section>
+
+            <section class="clients-list">
+                <div class="clients-list-header">
+                    <h2>All Clients</h2>
+                </div>
+
+                <div class="clients-table-container">
+                    <table id="clients-table">
+                        <thead>
+                            <tr>
+                                <th>Client</th>
+                                <th>Company</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="clients-table-body"></tbody>
+                    </table>
+
+                    <div id="clients-empty-state">
+                        <i class="fa-regular fa-user"></i>
+                        <h3>No clients yet</h3>
+                        <p>Add your first client to get started.</p>
+                    </div>
+
+                    <div id="clients-no-results" style="display: none;">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <h3>No matching clients found</h3>
+                        <p>Try changing your search.</p>
+                    </div>
+                </div>
+            </section>
+
+            <div id="client-form-container">
+                <div class="client-form-modal">
+                    <div class="client-form-header">
+                        <h2 id="client-form-title">Add New Client</h2>
+
+                        <button type="button" id="close-client-form-btn" class="close-client-form-btn" aria-label="Close form">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+
+                    <form action="" id="client-form">
+                        <div class="client-form-group">
+                            <label for="client-name">Client Name</label>
+                            <input type="text" name="client-name" id="client-name" placeholder="Enter client name" required>
+                        </div>
+
+                        <div class="client-form-group">
+                            <label for="client-email">Email</label>
+                            <input type="email" name="client-email" id="client-email" placeholder="Enter email address" required>
+                        </div>
+
+                        <div class="client-form-group">
+                            <label for="client-phone">Phone</label>
+                            <input type="tel" name="client-phone" id="client-phone" placeholder="Enter phone number">
+                        </div>
+
+                        <div class="client-form-group">
+                            <label for="client-company">Company</label>
+                            <input type="text" name="client-company" id="client-company" placeholder="Enter company name">
+                        </div>
+
+                        <div class="client-form-actions">
+                            <button type="button" id="cancel-client-form-btn">Cancel</button>
+                            <button type="submit" id="submit-client-btn">Add Client</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </section>
+
+    <script src="common.js"></script>
+    <script src="clients.js"></script>
+</body>
+</html>

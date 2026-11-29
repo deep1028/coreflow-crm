@@ -13,6 +13,12 @@ clients = clients.map(function(client){
     };
 });
 
+clients.forEach(function(client){
+    if(!client.status){
+        client.status = "active";
+    }
+});
+
 localStorage.setItem("dataOnBrowser", JSON.stringify(clients));
 
 const clientNameInput = document.getElementById("client-name");
@@ -64,7 +70,8 @@ clientForm.addEventListener("submit", function(event){
         name: name,
         email: email,
         phone: phone,
-        companyName: companyName
+        companyName: companyName,
+        status: "active"
     };
 
     clients.push(client);
@@ -118,7 +125,7 @@ function renderClients(clientList){
         tableRow.appendChild(companyCell);
 
         const statusCell = document.createElement("td");
-        statusCell.textContent = "Active";
+        statusCell.textContent = client.status;
         tableRow.appendChild(statusCell);
 
         const meetingCell = document.createElement("td");
