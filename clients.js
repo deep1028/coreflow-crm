@@ -4,6 +4,18 @@ const clientsNoResults = document.getElementById("clients-no-results");
 const totalClients = document.getElementById("total-clients");
 const activeClients = document.getElementById("active-clients");
 const inactiveClients = document.getElementById("inactive-clients");
+const clientSearch = document.getElementById("client-search");
+const addClientBtn = document.getElementById("add-client-btn");
+const clientFormContainer = document.getElementById("client-form-container");
+const clientForm = document.getElementById("client-form");
+const clientFormTitle = document.getElementById("client-form-title");
+const clientNameInput = document.getElementById("client-name");
+const clientEmailInput = document.getElementById("client-email");
+const clientPhoneInput = document.getElementById("client-phone");
+const clientCompanyInput = document.getElementById("client-company");
+const closeClientFormBtn = document.getElementById("close-client-form-btn");
+const cancelClientFormBtn = document.getElementById("cancel-client-form-btn");
+const submitClientBtn = document.getElementById("submit-client-btn");
 
 let clients = JSON.parse(localStorage.getItem("dataOnBrowser")) || [];
 clients.forEach(function(client){
@@ -38,7 +50,12 @@ function renderClients(clientList){
         const companyCell = document.createElement("td");
         const emailCell = document.createElement("td");
         const phoneCell = document.createElement("td");
+        
         const statusCell = document.createElement("td");
+        const statusBadge = document.createElement("span");
+        statusBadge.classList.add("client-status", `status-${client.status}`)
+        statusBadge.textContent = client.status;
+        statusCell.appendChild(statusBadge);
 
         const actionsCell = document.createElement("td");
         const editBtn = document.createElement("button");
@@ -58,7 +75,6 @@ function renderClients(clientList){
         companyCell.textContent = client.companyName;
         emailCell.textContent = client.email;
         phoneCell.textContent = client.phone;
-        statusCell.textContent = client.status;
 
         row.appendChild(nameCell);
         row.appendChild(companyCell);
@@ -70,3 +86,30 @@ function renderClients(clientList){
     });
 }
 renderClients(clients);
+updateClientStats();
+
+function updateClientStats(){
+    totalClients.textContent = clients.length;
+
+    const activeClientsCount = clients.filter(function(client){
+        return client.status === "active";
+    }).length;
+    activeClients.textContent = activeClientsCount;
+
+    const inactiveClientsCount = clients.filter(function(client){
+        return client.status === "inactive";
+    }).length;
+    inactiveClients.textContent = inactiveClientsCount;
+}
+
+clientSearch.addEventListener("input", function(){
+    const searchValue = clientSearch.value.trim().toLowerCase();
+
+    const filteredClients = clients.filter(function(client){
+        return (client.name.toLowerCase().includes(searchValue) || 
+                client.companyName.toLowerCase().includes(searchValue) || 
+                client.email.toLowerCase().includes(searchValue));
+    });
+
+    renderClients(filteredClients);
+});
